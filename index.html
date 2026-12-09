@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Atelier de Fleurs — Luxury Floral Boutique</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, & Alex Brush -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        script: ['"Alex Brush"', 'cursive'],
+                    },
+                    colors: {
+                        silk: {
+                            50: '#FFF9FA',
+                            100: '#FCEEF2',
+                            200: '#F7DCE4',
+                        },
+                        roseDust: {
+                            200: '#F0C5D1',
+                            300: '#E6A4B4',
+                            400: '#D68499',
+                            500: '#C0677E',
+                        },
+                        berry: {
+                            700: '#7D5664',
+                            800: '#633A48',
+                            900: '#4A2532',
+                        },
+                        sage: {
+                            100: '#EEF1ED',
+                            400: '#A3B19F',
+                            500: '#8A9A86',
+                            600: '#6E7F6A',
+                        }
+                    },
+                    boxShadow: {
+                        'editorial': '0 24px 60px -15px rgba(74, 37, 50, 0.10)',
+                        'petal': '0 14px 36px -10px rgba(230, 164, 180, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --creamy-silk: #FFF9FA;
+            --blush-paper: #FCEEF2;
+            --rose-dust: #E6A4B4;
+            --deep-berry: #4A2532;
+            --muted-mauve: #7D5664;
+            --soft-sage: #8A9A86;
+        }
+
+        body {
+            background-color: var(--creamy-silk);
+            color: var(--deep-berry);
+            overflow-x: hidden;
+        }
+
+        /* Tekstur kertas katun lembut ala butik */
+        .cotton-paper {
+            background-color: #FCEEF2;
+            background-image:
+                radial-gradient(rgba(230, 164, 180, 0.14) 1px, transparent 0),
+                radial-gradient(rgba(138, 154, 134, 0.07) 1px, transparent 0);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        /* Hero Slider Silky Transitions */
+        .hero-slide {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s;
+            z-index: 0;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Slow-zoom Ken Burns pada fotografi bunga */
+        .hero-slide .slide-image {
+            transform: scale(1.09);
+            transition: transform 7.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hero-slide.active .slide-image {
+            transform: scale(1);
+        }
+
+        /* Staggered Text Reveal */
+        .hero-slide .stagger-1,
+        .hero-slide .stagger-2,
+        .hero-slide .stagger-3,
+        .hero-slide .stagger-4,
+        .hero-slide .stagger-5 {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hero-slide.active .stagger-1 { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
+        .hero-slide.active .stagger-2 { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
+        .hero-slide.active .stagger-3 { opacity: 1; transform: translateY(0); transition-delay: 0.42s; }
+        .hero-slide.active .stagger-4 { opacity: 1; transform: translateY(0); transition-delay: 0.56s; }
+        .hero-slide.active .stagger-5 { opacity: 1; transform: translateY(0); transition-delay: 0.70s; }
+
+        /* Scroll Reveal Editorial */
+        .reveal-editorial {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-editorial.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasi segel melingkar berputar perlahan */
+        @keyframes spinSeal {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-seal {
+            animation: spinSeal 26s linear infinite;
+        }
+
+        /* Drop cap pembuka cerita majalah */
+        .editorial-dropcap::first-letter {
+            font-family: 'Cormorant Garamond', serif;
+            float: left;
+            font-size: 4.25rem;
+            line-height: 0.82;
+            padding-right: 0.75rem;
+            padding-top: 0.2rem;
+            color: #C0677E;
+            font-style: italic;
+        }
+
+        /* Galeri Horizontal Tanpa Scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .gallery-track {
+            cursor: grab;
+            user-select: none;
+        }
+        .gallery-track.is-dragging {
+            cursor: grabbing;
+        }
+
+        /* Transisi crossfade untuk Catatan Hati & Kisah */
+        .testimonial-item {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+        }
+        .testimonial-item.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        /* Navigasi garis bawah halus */
+        .nav-editorial {
+            position: relative;
+        }
+        .nav-editorial::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -4px;
+            width: 0;
+            height: 1px;
+            background-color: #C0677E;
+            transform: translateX(-50%);
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-editorial:hover::after {
+            width: 100%;
+        }
+
+        /* Kustomisasi Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9FA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E6A4B4;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-roseDust-200 selection:text-berry-900">
+
+    <!-- ==================== HEADER EDITORIAL TRANSPARAN ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 py-6 px-6 md:px-14">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <a href="#hero-showcase" class="group flex items-baseline gap-2">
+                <span class="font-serif text-2xl sm:text-3xl tracking-tight font-medium text-berry-900 group-hover:text-roseDust-500 transition-colors">
+                    L'Atelier <span class="italic font-normal text-roseDust-500">de</span> Fleurs
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-9 text-[11px] uppercase tracking-[0.24em] font-medium text-berry-900">
+                <a href="#hero-showcase" class="nav-editorial text-roseDust-500">Beranda</a>
+                <a href="#koleksi" class="nav-editorial hover:text-roseDust-500 transition-colors">Koleksi Buket</a>
+                <a href="#tentang-atelier" class="nav-editorial hover:text-roseDust-500 transition-colors">Tentang Atelier</a>
+                <a href="#proses-layanan" class="nav-editorial hover:text-roseDust-500 transition-colors">Layanan</a>
+                <a href="#bespoke-note" class="nav-editorial hover:text-roseDust-500 transition-colors">Bespoke Note</a>
+            </nav>
+
+            <!-- Action Icons -->
+            <div class="flex items-center gap-3">
+                <a href="#koleksi" aria-label="Jelajahi Koleksi" class="p-2.5 rounded-full text-berry-900 hover:text-roseDust-500 hover:bg-white/60 transition-all">
+                    <i data-lucide="search" class="w-[18px] h-[18px] stroke-[1.6]"></i>
+                </a>
+
+                <button onclick="toggleCartDrawer()" aria-label="Buka Tas Belanja" class="relative p-2.5 rounded-full bg-white/80 hover:bg-white border border-roseDust-200 text-berry-900 transition-all duration-300 shadow-sm">
+                    <i data-lucide="shopping-bag" class="w-[18px] h-[18px] stroke-[1.6]"></i>
+                    <span id="cart-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-berry-900 text-silk-50 text-[10px] font-semibold flex items-center justify-center">0</span>
+                </button>
+
+                <button onclick="toggleMobileMenu()" aria-label="Menu Navigasi" class="md:hidden p-2.5 rounded-full bg-white/80 border border-roseDust-200 text-berry-900">
+                    <i data-lucide="menu" class="w-5 h-5 stroke-[1.6]"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 mx-auto max-w-7xl rounded-3xl bg-silk-50/95 backdrop-blur-md border border-roseDust-200 p-7 shadow-editorial">
+            <nav class="flex flex-col gap-4 text-center font-serif text-2xl text-berry-900">
+                <a href="#hero-showcase" onclick="toggleMobileMenu()" class="py-1 text-roseDust-500 italic">Beranda</a>
+                <a href="#koleksi" onclick="toggleMobileMenu()" class="py-1 hover:text-roseDust-500">Koleksi Buket</a>
+                <a href="#tentang-atelier" onclick="toggleMobileMenu()" class="py-1 hover:text-roseDust-500">Tentang Atelier</a>
+                <a href="#proses-layanan" onclick="toggleMobileMenu()" class="py-1 hover:text-roseDust-500">Layanan & Proses</a>
+                <a href="#bespoke-note" onclick="toggleMobileMenu()" class="mt-2 py-3 rounded-full bg-berry-900 text-silk-50 font-sans text-xs uppercase tracking-[0.22em]">Tulis Pesanan Kustom</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO FULL-BLEED EDITORIAL SLIDER (100VH) ==================== -->
+    <section id="hero-showcase" class="relative w-full min-h-screen h-[100svh] overflow-hidden cotton-paper select-none">
+        
+        <!-- Ambient Soft Radial Glows -->
+        <div class="pointer-events-none absolute -top-24 left-1/3 w-[540px] h-[540px] rounded-full bg-roseDust-200/45 blur-3xl z-0"></div>
+        <div class="pointer-events-none absolute bottom-0 right-0 w-[480px] h-[480px] rounded-full bg-roseDust-300/25 blur-3xl z-0"></div>
+
+        <!-- Slides Wrapper -->
+        <div id="hero-slides-wrapper" class="relative w-full h-full">
+
+            <!-- SLIDE 1 -->
+            <div class="hero-slide active absolute inset-0 w-full h-full grid grid-cols-1 lg:grid-cols-12 items-center" data-slide="0">
+                <!-- Sisi Kiri: Fotografi Bunga dengan Blending Lembut -->
+                <div class="relative h-[44vh] lg:h-full lg:col-span-6 overflow-hidden">
+                    <img
+                        src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=1400&q=90"
+                        alt="Rangkaian Peony dan Mawar Soft Pink"
+                        onerror="this.src='https://placehold.co/1000x1200/FCEEF2/4A2532?text=La+Vie+en+Rose'"
+                        class="slide-image w-full h-full object-cover object-center"
+                    />
+                    <div class="hidden lg:block absolute inset-y-0 right-0 w-48 bg-gradient-to-l from-[#FCEEF2] via-[#FCEEF2]/75 to-transparent"></div>
+                    <div class="lg:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FCEEF2] via-[#FCEEF2]/85 to-transparent"></div>
+                    <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FCEEF2]/65 to-transparent"></div>
+                </div>
+
+                <!-- Sisi Kanan: Tipografi Editorial Majalah Butik -->
+                <div class="lg:col-span-6 px-6 sm:px-12 lg:pl-6 lg:pr-16 xl:pr-24 pt-2 pb-16 lg:py-0 flex flex-col justify-center z-10">
+                    <div class="max-w-lg">
+                        <p class="stagger-1 font-serif italic text-lg sm:text-xl text-roseDust-500 mb-2">
+                            Edition I — Peony &amp; Blush Rose
+                        </p>
+                        <h1 class="stagger-2 font-serif text-4xl sm:text-5xl xl:text-[62px] font-medium text-berry-900 leading-[1.06] tracking-tight">
+                            Poetry Crafted In Soft Pastel Petals
+                        </h1>
+                        <p class="stagger-3 text-sm sm:text-[15px] text-berry-700 font-light leading-relaxed mt-5">
+                            Setiap kelopak peony merah muda dan mawar taman pilihan dirangkai dengan pita sutra lembut untuk menyampaikan ketulusan hati yang abadi.
+                        </p>
+
+                        <!-- Metadata 2 Kolom (Origin & Family) -->
+                        <div class="stagger-4 grid grid-cols-2 gap-6 mt-7 pt-6 border-t border-roseDust-300/50">
+                            <div>
+                                <span class="font-serif italic text-base text-roseDust-500 block">Origin</span>
+                                <span class="text-xs sm:text-sm text-berry-900 font-medium mt-0.5 block">Lembang Highlands &amp; Holland</span>
+                            </div>
+                            <div>
+                                <span class="font-serif italic text-base text-roseDust-500 block">Family</span>
+                                <span class="text-xs sm:text-sm text-berry-900 font-medium mt-0.5 block">Paeonia &amp; Rosa Centifolia</span>
+                            </div>
+                        </div>
+
+                        <!-- CTA -->
+                        <div class="stagger-5 mt-8 flex items-center gap-6">
+                            <a href="#koleksi" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-berry-900 hover:bg-roseDust-500 text-silk-50 text-[11px] uppercase tracking-[0.24em] font-medium transition-all duration-300 shadow-petal hover:-translate-y-0.5">
+                                Jelajahi Galeri
+                            </a>
+                            <button onclick="openProductModal(1)" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-berry-900 hover:text-roseDust-500 font-medium transition-colors">
+                                <span>Detail Buket</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="hero-slide absolute inset-0 w-full h-full grid grid-cols-1 lg:grid-cols-12 items-center" data-slide="1">
+                <div class="relative h-[44vh] lg:h-full lg:col-span-6 overflow-hidden">
+                    <img
+                        src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1400&q=90"
+                        alt="Kelopak Mawar Pastel Lembut"
+                        onerror="this.src='https://placehold.co/1000x1200/FCEEF2/4A2532?text=Whispering+Ranunculus'"
+                        class="slide-image w-full h-full object-cover object-center"
+                    />
+                    <div class="hidden lg:block absolute inset-y-0 right-0 w-48 bg-gradient-to-l from-[#FCEEF2] via-[#FCEEF2]/75 to-transparent"></div>
+                    <div class="lg:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FCEEF2] via-[#FCEEF2]/85 to-transparent"></div>
+                    <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FCEEF2]/65 to-transparent"></div>
+                </div>
+
+                <div class="lg:col-span-6 px-6 sm:px-12 lg:pl-6 lg:pr-16 xl:pr-24 pt-2 pb-16 lg:py-0 flex flex-col justify-center z-10">
+                    <div class="max-w-lg">
+                        <p class="stagger-1 font-serif italic text-lg sm:text-xl text-roseDust-500 mb-2">
+                            Edition II — Garden Ranunculus
+                        </p>
+                        <h2 class="stagger-2 font-serif text-4xl sm:text-5xl xl:text-[62px] font-medium text-berry-900 leading-[1.06] tracking-tight">
+                            Make Fresh Flowers As You Mean It
+                        </h2>
+                        <p class="stagger-3 text-sm sm:text-[15px] text-berry-700 font-light leading-relaxed mt-5">
+                            Lapisan kelopak ranunculus dan mawar taman beraroma halus yang dikurasi layaknya lukisan klasik Prancis untuk momen paling intim Anda.
+                        </p>
+
+                        <div class="stagger-4 grid grid-cols-2 gap-6 mt-7 pt-6 border-t border-roseDust-300/50">
+                            <div>
+                                <span class="font-serif italic text-base text-roseDust-500 block">Origin</span>
+                                <span class="text-xs sm:text-sm text-berry-900 font-medium mt-0.5 block">Cipanas &amp; Ecuador</span>
+                            </div>
+                            <div>
+                                <span class="font-serif italic text-base text-roseDust-500 block">Family</span>
+                                <span class="text-xs sm:text-sm text-berry-900 font-medium mt-0.5 block">Ranunculaceae Pastel</span>
+                            </div>
+                        </div>
+
+                        <div class="stagger-5 mt-8 flex items-center gap-6">
+                            <a href="#koleksi" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-berry-900 hover:bg-roseDust-500 text-silk-50 text-[11px] uppercase tracking-[0.24em] font-medium transition-all duration-300 shadow-petal hover:-translate-y-0.5">
+                                Lihat Rangkaian
+                            </a>
+                            <button onclick="openProductModal(2)" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-berry-900 hover:text-roseDust-500 font-medium transition-colors">
+                                <span>Detail Buket</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="hero-slide absolute inset-0 w-full h-full grid grid-cols-1 lg:grid-cols-12 items-center" data-slide="2">
+                <div class="relative h-[44vh] lg:h-full lg:col-span-6 overflow-hidden">
+                    <img
+                        src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=1400&q=90"
+                        alt="Buket Hydrangea dan Mawar Pink"
+                        onerror="this.src='https://placehold.co/1000x1200/FCEEF2/4A2532?text=Hydrangea+Grace'"
+                        class="slide-image w-full h-full object-cover object-center"
+                    />
+                    <div class="hidden lg:block absolute inset-y-0 right-0 w-48 bg-gradient-to-l from-[#FCEEF2] via-[#FCEEF2]/75 to-transparent"></div>
+                    <div class="lg:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FCEEF2] via-[#FCEEF2]/85 to-transparent"></div>
+                    <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FCEEF2]/65 to-transparent"></div>
+                </div>
+
+                <div class="lg:col-span-6 px-6 sm:px-12 lg:pl-6 lg:pr-16 xl:pr-24 pt-2 pb-16 lg:py-0 flex flex-col justify-center z-10">
+                    <div class="max-w-lg">
+                        <p class="stagger-1 font-serif italic text-lg sm:text-xl text-roseDust-500 mb-2">
+                            Edition III — Hydrangea &amp; Sweet Pea
+                        </p>
+                        <h2 class="stagger-2 font-serif text-4xl sm:text-5xl xl:text-[62px] font-medium text-berry-900 leading-[1.06] tracking-tight">
+                            Timeless Grace For Cherished Moments
+                        </h2>
+                        <p class="stagger-3 text-sm sm:text-[15px] text-berry-700 font-light leading-relaxed mt-5">
+                            Keharmonian hydrangea merah muda dan dedaunan eucalyptus beraroma segar, lengkap dengan kartu ucapan kaligrafi tulisan tangan.
+                        </p>
+
+                        <div class="stagger-4 grid grid-cols-2 gap-6 mt-7 pt-6 border-t border-roseDust-300/50">
+                            <div>
+                                <span class="font-serif italic text-base text-roseDust-500 block">Origin</span>
+                                <span class="text-xs sm:text-sm text-berry-900 font-medium mt-0.5 block">Malang &amp; Kyoto Blooms</span>
+                            </div>
+                            <div>
+                                <span class="font-serif italic text-base text-roseDust-500 block">Family</span>
+                                <span class="text-xs sm:text-sm text-berry-900 font-medium mt-0.5 block">Hydrangeaceae Rose</span>
+                            </div>
+                        </div>
+
+                        <div class="stagger-5 mt-8 flex items-center gap-6">
+                            <a href="#bespoke-note" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-berry-900 hover:bg-roseDust-500 text-silk-50 text-[11px] uppercase tracking-[0.24em] font-medium transition-all duration-300 shadow-petal hover:-translate-y-0.5">
+                                Konsultasi Florist
+                            </a>
+                            <button onclick="openProductModal(3)" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-berry-900 hover:text-roseDust-500 font-medium transition-colors">
+                                <span>Detail Buket</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Bar Hero: Hanya Tautan Sosial Media di Kiri Bawah (Bersih tanpa kapsul paginasi 01-03) -->
+        <div class="absolute bottom-6 sm:bottom-8 inset-x-6 md:inset-x-14 z-20 flex items-center justify-between pointer-events-none">
+            <div class="pointer-events-auto flex items-center gap-4 text-xs text-berry-900">
+                <span class="font-serif italic text-base text-berry-700">Ikuti Atelier :</span>
+                <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.2em] font-medium">
+                    <a href="https://wa.me/6282177979443" target="_blank" rel="noopener noreferrer" class="hover:text-roseDust-500 transition-colors">Instagram</a>
+                    <span class="text-roseDust-300">/</span>
+                    <a href="https://wa.me/6282177979443" target="_blank" rel="noopener noreferrer" class="hover:text-roseDust-500 transition-colors">WhatsApp</a>
+                    <span class="text-roseDust-300">/</span>
+                    <a href="https://wa.me/6282177979443" target="_blank" rel="noopener noreferrer" class="hover:text-roseDust-500 transition-colors">TikTok</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. GALERI BUKET BERJALAN KE SAMPING ==================== -->
+    <section id="koleksi" class="py-24 md:py-32 bg-silk-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-14">
+            <!-- Header Editorial -->
+            <div class="mb-9 reveal-editorial">
+                <div class="max-w-xl">
+                    <span class="text-[11px] uppercase tracking-[0.28em] text-sage-500 font-semibold block mb-3">Kurasi Signature</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-medium text-berry-900 leading-tight">
+                        Galeri Rangkaian <span class="italic font-normal text-roseDust-500">Istimewa</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Filter Kategori & Kontrol Panah -->
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 mb-12 reveal-editorial">
+                <div class="flex flex-wrap items-center gap-2.5" id="filter-buttons">
+                    <button onclick="filterCatalog('semua')" data-category="semua" class="filter-btn active px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium transition-all duration-300 bg-berry-900 text-silk-50">
+                        Semua Koleksi
+                    </button>
+                    <button onclick="filterCatalog('romantis')" data-category="romantis" class="filter-btn px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium transition-all duration-300 bg-transparent text-berry-700 border border-roseDust-300/60 hover:border-berry-900 hover:text-berry-900">
+                        Romantis
+                    </button>
+                    <button onclick="filterCatalog('pernikahan')" data-category="pernikahan" class="filter-btn px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium transition-all duration-300 bg-transparent text-berry-700 border border-roseDust-300/60 hover:border-berry-900 hover:text-berry-900">
+                        Pernikahan
+                    </button>
+                    <button onclick="filterCatalog('wisuda')" data-category="wisuda" class="filter-btn px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium transition-all duration-300 bg-transparent text-berry-700 border border-roseDust-300/60 hover:border-berry-900 hover:text-berry-900">
+                        Wisuda &amp; Selebrasi
+                    </button>
+                    <button onclick="filterCatalog('simpati')" data-category="simpati" class="filter-btn px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium transition-all duration-300 bg-transparent text-berry-700 border border-roseDust-300/60 hover:border-berry-900 hover:text-berry-900">
+                        Simpati &amp; Doa
+                    </button>
+                </div>
+
+                <!-- Panah Navigasi Galeri -->
+                <div class="flex items-center gap-3 self-end lg:self-auto">
+                    <span class="font-serif italic text-sm text-berry-700 mr-1">Telusuri Galeri</span>
+                    <button onclick="scrollGalleryBy(-360)" aria-label="Geser Kiri" class="w-11 h-11 rounded-full border border-roseDust-300/70 hover:bg-berry-900 hover:border-berry-900 text-berry-900 hover:text-silk-50 flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="arrow-left" class="w-4 h-4 stroke-[1.6]"></i>
+                    </button>
+                    <button onclick="scrollGalleryBy(360)" aria-label="Geser Kanan" class="w-11 h-11 rounded-full border border-roseDust-300/70 hover:bg-berry-900 hover:border-berry-900 text-berry-900 hover:text-silk-50 flex items-center justify-center transition-all duration-300">
+                        <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.6]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jalur Galeri Horizontal Mengalir -->
+        <div class="relative w-full reveal-editorial">
+            <div class="hidden xl:block pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#FFF9FA] to-transparent z-10"></div>
+            <div class="hidden xl:block pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#FFF9FA] to-transparent z-10"></div>
+
+            <div id="catalog-gallery-track" class="gallery-track flex items-start gap-8 md:gap-11 overflow-x-auto no-scrollbar px-6 md:px-14 xl:px-24 pb-6 pt-2">
+                <!-- Item galeri dirender via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4A. TENTANG ATELIER (EDITORIAL ASIMETRIS) ==================== -->
+    <section id="tentang-atelier" class="py-28 md:py-36 px-6 md:px-14 cotton-paper relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-center">
+            
+            <!-- Kolom Kiri: Kolase Asimetris + Arch Frame + Rotating Circular Seal + Parallax Detail -->
+            <div class="lg:col-span-6 relative reveal-editorial">
+                <div class="relative max-w-md mx-auto lg:mx-0">
+                    <!-- Foto Utama Berbingkai Arch Organik -->
+                    <div class="rounded-t-[240px] rounded-b-[24px] overflow-hidden shadow-editorial border-[6px] border-silk-50 aspect-[3/4]">
+                        <img
+                            src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=900&q=85"
+                            alt="Florist merangkai bunga di meja atelier"
+                            onerror="this.src='https://placehold.co/600x800/FCEEF2/4A2532?text=Atelier+Botanique'"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
+                        />
+                    </div>
+
+                    <!-- Segel Tipografi Melingkar Berputar Perlahan -->
+                    <div class="absolute -top-8 -right-4 sm:-right-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-silk-50/90 backdrop-blur-sm border border-roseDust-300/60 flex items-center justify-center shadow-petal">
+                        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 animate-seal">
+                            <defs>
+                                <path id="atelierSealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                            </defs>
+                            <text fill="#4A2532" font-size="8.4" font-weight="500" letter-spacing="3.1">
+                                <textPath href="#atelierSealPath" startOffset="0%">
+                                    L'ATELIER DE FLEURS • HANDCRAFTED •
+                                </textPath>
+                            </text>
+                        </svg>
+                        <i data-lucide="flower-2" class="w-5 h-5 text-roseDust-500 absolute"></i>
+                    </div>
+
+                    <!-- Foto Sekunder Tumpang Tindih dengan Efek Parallax Halus -->
+                    <div id="atelier-parallax-photo" class="hidden sm:block absolute -bottom-10 -right-12 w-48 md:w-56 aspect-[4/5] rounded-t-[110px] rounded-b-[20px] overflow-hidden border-[5px] border-silk-50 shadow-editorial transition-transform duration-300 ease-out">
+                        <img
+                            src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=85"
+                            alt="Detail kelopak mawar blush"
+                            onerror="this.src='https://placehold.co/400x500/FCEEF2/4A2532?text=Blush+Petals'"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Narasi Puitis dengan Drop-Cap & Tanda Tangan Kaligrafi -->
+            <div class="lg:col-span-6 lg:pl-8 space-y-6 reveal-editorial">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-sage-500 font-semibold block">Tentang Atelier</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-medium text-berry-900 leading-[1.12]">
+                    Merangkai Kelembutan Menjadi <span class="italic font-normal text-roseDust-500">Kenangan Abadi</span>
+                </h2>
+
+                <p class="editorial-dropcap text-berry-700 font-light leading-relaxed text-base sm:text-[17px] pt-2">
+                    Berawal dari kecintaan mendalam terhadap estetika taman klasik Eropa, L'Atelier de Fleurs hadir sebagai ruang kurasi seni botani yang puitis. Kami memperlakukan setiap batang bunga layaknya sapuan kuas di atas kanvas sutra—memilih kelopak yang mekar sempurna pada waktunya.
+                </p>
+
+                <p class="text-berry-700 font-light leading-relaxed text-sm sm:text-base">
+                    Tidak ada dua rangkaian yang benar-benar serupa. Perpaduan gradasi *soft pink*, *rose dust*, serta dedaunan eucalyptus segar kami rancang secara organik dan dibalut kertas katun lembut untuk menemani perayaan paling personal dalam hidup Anda.
+                </p>
+
+                <!-- Tanda Tangan Kaligrafi -->
+                <div class="pt-6 border-t border-roseDust-300/50 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <p class="font-script text-4xl sm:text-5xl text-berry-900 leading-none">Camille Laurent</p>
+                        <p class="text-[11px] uppercase tracking-[0.22em] text-berry-700 mt-1">Founder &amp; Creative Floral Director</p>
+                    </div>
+                    <span class="font-serif italic text-base text-roseDust-500">Est. Jakarta — 2019</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 4B. LAYANAN & PROSES (DAFTAR ROMAWI HAIRLINE) ==================== -->
+    <section id="proses-layanan" class="py-28 md:py-36 px-6 md:px-14 bg-silk-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-16 reveal-editorial">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-sage-500 font-semibold block mb-3">Standar Keanggunan</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-medium text-berry-900 leading-tight">
+                    Tiga Tahap <span class="italic font-normal text-roseDust-500">Kurasi &amp; Pelayanan</span>
+                </h2>
+            </div>
+
+            <!-- Daftar Bernomor Romawi dengan Garis Hairline -->
+            <div class="divide-y divide-roseDust-300/50 border-y border-roseDust-300/50">
+                
+                <!-- Item I -->
+                <div class="group py-10 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-baseline hover:bg-silk-100/50 px-3 sm:px-6 transition-colors duration-500 reveal-editorial">
+                    <div class="md:col-span-2">
+                        <span class="font-serif italic text-3xl sm:text-4xl text-roseDust-500 group-hover:translate-x-1 inline-block transition-transform duration-300">I.</span>
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-medium text-berry-900 group-hover:text-roseDust-500 transition-colors">
+                            Kurasi Bunga Segar Pagi Hari
+                        </h3>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-sm sm:text-base text-berry-700 font-light leading-relaxed">
+                            Setiap fajar, tim florist kami menyeleksi langsung tangkai-tangkai terbaik dari kebun dataran tinggi lokal dan importir pilihan—memastikan hanya kelopak dengan kesegaran puncak yang masuk ke meja kerja atelier.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item II -->
+                <div class="group py-10 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-baseline hover:bg-silk-100/50 px-3 sm:px-6 transition-colors duration-500 reveal-editorial">
+                    <div class="md:col-span-2">
+                        <span class="font-serif italic text-3xl sm:text-4xl text-roseDust-500 group-hover:translate-x-1 inline-block transition-transform duration-300">II.</span>
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-medium text-berry-900 group-hover:text-roseDust-500 transition-colors">
+                            Perancangan Bespoke Atelier
+                        </h3>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-sm sm:text-base text-berry-700 font-light leading-relaxed">
+                            Dirangkai dengan teknik spiral klasik Prancis, dipadukan dengan balutan kertas tisu katun, pita sifon tenun tangan, serta kartu ucapan kaligrafi yang ditulis khusus sesuai pesan pribadi Anda.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item III -->
+                <div class="group py-10 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-baseline hover:bg-silk-100/50 px-3 sm:px-6 transition-colors duration-500 reveal-editorial">
+                    <div class="md:col-span-2">
+                        <span class="font-serif italic text-3xl sm:text-4xl text-roseDust-500 group-hover:translate-x-1 inline-block transition-transform duration-300">III.</span>
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-medium text-berry-900 group-hover:text-roseDust-500 transition-colors">
+                            Pengiriman Kurir Khusus Berpendingin
+                        </h3>
+                    </div>
+                    <div class="md:col-span-6">
+                        <p class="text-sm sm:text-base text-berry-700 font-light leading-relaxed">
+                            Setiap rangkaian diantarkan menggunakan armada khusus berpendingin udara dengan penopang hidrasi pada batang bunga, menjaga keutuhan bentuk dan keharuman alami hingga tiba di pelukan penerima.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4C. CATATAN HATI & KISAH (TESTIMONI EDITORIAL) ==================== -->
+    <section id="catatan-hati" class="py-28 md:py-36 px-6 md:px-14 cotton-paper relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative reveal-editorial">
+            <span class="text-[11px] uppercase tracking-[0.28em] text-sage-500 font-semibold block mb-6">Catatan Hati &amp; Kisah</span>
+
+            <!-- Tanda Kutip Serif Besar Transparan -->
+            <div class="pointer-events-none select-none font-serif text-[140px] sm:text-[180px] leading-none text-roseDust-300/35 -mb-16 sm:-mb-20">
+                &ldquo;
+            </div>
+
+            <!-- Kontainer Kutipan Tunggal dengan Transisi Crossfade -->
+            <div id="testimonial-stage" class="relative min-h-[210px] sm:min-h-[190px] flex items-center justify-center">
+                
+                <!-- Kisah 1 -->
+                <div class="testimonial-item active" data-quote="0">
+                    <blockquote class="font-serif italic text-2xl sm:text-3xl md:text-[34px] text-berry-900 leading-relaxed font-normal">
+                        “Buket peony soft pink yang saya pesan untuk ulang tahun pernikahan terasa seperti karya seni. Aromanya memenuhi seluruh ruang tamu dan kartu ucapannya ditulis dengan begitu puitis.”
+                    </blockquote>
+                    <div class="mt-8">
+                        <p class="text-xs uppercase tracking-[0.24em] text-berry-900 font-semibold">Anastasia Rahmadhani</p>
+                        <p class="font-serif italic text-base text-berry-700 mt-0.5">Kebayoran Baru — Koleksi La Vie en Rose</p>
+                    </div>
+                </div>
+
+                <!-- Kisah 2 -->
+                <div class="testimonial-item" data-quote="1">
+                    <blockquote class="font-serif italic text-2xl sm:text-3xl md:text-[34px] text-berry-900 leading-relaxed font-normal">
+                        “Selalu mempercayakan L'Atelier de Fleurs untuk hadiah istimewa maupun momen wisuda keluarga. Estetikanya lembut, berkelas, dan tidak pernah terlihat kaku seperti toko bunga biasa.”
+                    </blockquote>
+                    <div class="mt-8">
+                        <p class="text-xs uppercase tracking-[0.24em] text-berry-900 font-semibold">Dimas Wijaya</p>
+                        <p class="font-serif italic text-base text-berry-700 mt-0.5">Menteng — Bespoke Hand-Tied Bouquet</p>
+                    </div>
+                </div>
+
+                <!-- Kisah 3 -->
+                <div class="testimonial-item" data-quote="2">
+                    <blockquote class="font-serif italic text-2xl sm:text-3xl md:text-[34px] text-berry-900 leading-relaxed font-normal">
+                        “Mereka merangkai bridal bouquet untuk hari akad nikah saya. Sentuhan warna blush rose dan soft sage-nya benar-benar menyempurnakan setiap potret kenangan kami.”
+                    </blockquote>
+                    <div class="mt-8">
+                        <p class="text-xs uppercase tracking-[0.24em] text-berry-900 font-semibold">Clarissa Nugroho</p>
+                        <p class="font-serif italic text-base text-berry-700 mt-0.5">Senopati — Intimate Bridal Edition</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Navigasi Halus Antar Kisah -->
+            <div class="mt-10 flex items-center justify-center gap-6">
+                <button onclick="prevTestimonial()" aria-label="Kisah Sebelumnya" class="text-berry-700 hover:text-berry-900 transition-colors p-2">
+                    <i data-lucide="arrow-left" class="w-4 h-4 stroke-[1.5]"></i>
+                </button>
+                <div class="flex items-center gap-3" id="testimonial-dots">
+                    <button onclick="showTestimonial(0)" aria-label="Kisah 1" class="quote-dot w-8 h-[1.5px] bg-berry-900 transition-all duration-300"></button>
+                    <button onclick="showTestimonial(1)" aria-label="Kisah 2" class="quote-dot w-4 h-[1.5px] bg-roseDust-300 hover:bg-berry-700 transition-all duration-300"></button>
+                    <button onclick="showTestimonial(2)" aria-label="Kisah 3" class="quote-dot w-4 h-[1.5px] bg-roseDust-300 hover:bg-berry-700 transition-all duration-300"></button>
+                </div>
+                <button onclick="nextTestimonial()" aria-label="Kisah Berikutnya" class="text-berry-700 hover:text-berry-900 transition-colors p-2">
+                    <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.5]"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4D. BESPOKE ATELIER NOTE (SURAT PESANAN PRIBADI) ==================== -->
+    <section id="bespoke-note" class="py-28 md:py-36 px-6 md:px-14 bg-silk-50">
+        <div class="max-w-4xl mx-auto reveal-editorial">
+            
+            <!-- Header Surat -->
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-sage-500 font-semibold block mb-3">Bespoke Atelier Note</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-medium text-berry-900 leading-tight">
+                    Tuliskan Kisah di Balik <span class="italic font-normal text-roseDust-500">Buket Anda</span>
+                </h2>
+                <p class="text-sm sm:text-base text-berry-700 font-light mt-4 leading-relaxed">
+                    Lengkapi catatan pesanan pribadi di bawah ini. Florist kami akan langsung menyambut Anda melalui WhatsApp di <strong class="font-medium text-berry-900">0821 7797 9443</strong>.
+                </p>
+            </div>
+
+            <!-- Formulir Bergaya Kertas Surat Pesanan (Underline-only inputs) -->
+            <form id="bespoke-letter-form" onsubmit="submitBespokeNote(event)" class="space-y-10 border-t border-b border-roseDust-300/60 py-12 sm:py-16">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
+                    <div>
+                        <label for="note-name" class="block font-serif italic text-lg text-berry-900 mb-2">Nama Pengirim</label>
+                        <input
+                            type="text"
+                            id="note-name"
+                            required
+                            placeholder="Tuliskan nama lengkap Anda..."
+                            class="w-full bg-transparent border-0 border-b border-roseDust-300 focus:border-berry-900 focus:outline-none py-2.5 text-sm text-berry-900 placeholder:text-berry-700/45 transition-colors"
+                        />
+                    </div>
+
+                    <div>
+                        <label for="note-occasion" class="block font-serif italic text-lg text-berry-900 mb-2">Acara atau Momen</label>
+                        <select
+                            id="note-occasion"
+                            class="w-full bg-transparent border-0 border-b border-roseDust-300 focus:border-berry-900 focus:outline-none py-2.5 text-sm text-berry-900 transition-colors cursor-pointer"
+                        >
+                            <option value="Anniversary & Romantis">Anniversary &amp; Ungkapan Kasih</option>
+                            <option value="Ulang Tahun Orang Terkasih">Ulang Tahun Orang Terkasih</option>
+                            <option value="Bridal & Lamaran Pernikahan">Bridal &amp; Lamaran Pernikahan</option>
+                            <option value="Wisuda & Selebrasi Pencapaian">Wisuda &amp; Selebrasi Pencapaian</option>
+                            <option value="Simpati & Doa Kesembuhan">Simpati &amp; Doa Kesembuhan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-10">
+                    <div>
+                        <label for="note-palette" class="block font-serif italic text-lg text-berry-900 mb-2">Nuansa Warna Bunga</label>
+                        <select
+                            id="note-palette"
+                            class="w-full bg-transparent border-0 border-b border-roseDust-300 focus:border-berry-900 focus:outline-none py-2.5 text-sm text-berry-900 transition-colors cursor-pointer"
+                        >
+                            <option value="Soft Pink & Blush Rose">Soft Pink &amp; Blush Rose</option>
+                            <option value="Rose Dust & Deep Berry">Rose Dust &amp; Deep Berry</option>
+                            <option value="Creamy Silk & Soft Sage">Creamy Silk &amp; Soft Sage</option>
+                            <option value="Pastel Peach & Ivory">Pastel Peach &amp; Ivory</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="note-budget" class="block font-serif italic text-lg text-berry-900 mb-2">Estimasi Anggaran</label>
+                        <select
+                            id="note-budget"
+                            class="w-full bg-transparent border-0 border-b border-roseDust-300 focus:border-berry-900 focus:outline-none py-2.5 text-sm text-berry-900 transition-colors cursor-pointer"
+                        >
+                            <option value="Rp 500.000 – Rp 750.000">Rp 500.000 – Rp 750.000</option>
+                            <option value="Rp 750.000 – Rp 1.250.000">Rp 750.000 – Rp 1.250.000</option>
+                            <option value="Rp 1.250.000 – Rp 2.000.000">Rp 1.250.000 – Rp 2.000.000</option>
+                            <option value="Di atas Rp 2.000.000 (Grand Bespoke)">Di atas Rp 2.000.000 (Grand Bespoke)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="note-date" class="block font-serif italic text-lg text-berry-900 mb-2">Tanggal Pengiriman</label>
+                        <input
+                            type="date"
+                            id="note-date"
+                            required
+                            class="w-full bg-transparent border-0 border-b border-roseDust-300 focus:border-berry-900 focus:outline-none py-2.5 text-sm text-berry-900 transition-colors"
+                        />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="note-message" class="block font-serif italic text-lg text-berry-900 mb-2">Catatan Khusus &amp; Isi Kartu Ucapan</label>
+                    <textarea
+                        id="note-message"
+                        rows="3"
+                        placeholder="Tuliskan preferensi jenis bunga atau kalimat indah untuk ditulis pada kartu ucapan kaligrafi..."
+                        class="w-full bg-transparent border-0 border-b border-roseDust-300 focus:border-berry-900 focus:outline-none py-2.5 text-sm text-berry-900 placeholder:text-berry-700/45 transition-colors resize-none"
+                    ></textarea>
+                </div>
+
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <p class="font-serif italic text-base text-berry-700">
+                        Setiap pesanan menyertakan kartu ucapan kertas katun &amp; pita sutra.
+                    </p>
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-berry-900 hover:bg-roseDust-500 text-silk-50 text-[11px] uppercase tracking-[0.24em] font-medium transition-all duration-300 shadow-petal">
+                        <span>Kirim Catatan ke WhatsApp</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== 4E. FOOTER EDITORIAL MINIMALIS ==================== -->
+    <footer class="cotton-paper border-t border-roseDust-300/50 pt-20 pb-12 px-6 md:px-14 text-berry-900">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-roseDust-300/50">
+            
+            <!-- Identitas Butik -->
+            <div class="md:col-span-5 space-y-5">
+                <a href="#hero-showcase" class="inline-block font-serif text-3xl font-medium text-berry-900">
+                    L'Atelier <span class="italic font-normal text-roseDust-500">de</span> Fleurs
+                </a>
+                <p class="text-sm text-berry-700 font-light leading-relaxed max-w-sm">
+                    Butik seni merangkai bunga yang menghadirkan kelembutan, keharuman, dan keindahan abadi dalam setiap perayaan berharga Anda.
+                </p>
+                <div class="pt-2">
+                    <a href="https://wa.me/6282177979443?text=Halo%20L'Atelier%20de%20Fleurs,%20saya%20ingin%20bertanya%20seputar%20koleksi%20bunga." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-berry-900 hover:bg-berry-900 text-berry-900 hover:text-silk-50 text-[11px] uppercase tracking-[0.2em] font-medium transition-all duration-300">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>WhatsApp 0821 7797 9443</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigasi Cepat -->
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="font-serif italic text-xl text-berry-900">Navigasi</h4>
+                <ul class="space-y-2.5 text-sm text-berry-700 font-light">
+                    <li><a href="#hero-showcase" class="hover:text-roseDust-500 transition-colors">Beranda Editorial</a></li>
+                    <li><a href="#koleksi" class="hover:text-roseDust-500 transition-colors">Galeri Koleksi Buket</a></li>
+                    <li><a href="#tentang-atelier" class="hover:text-roseDust-500 transition-colors">Tentang Atelier</a></li>
+                    <li><a href="#proses-layanan" class="hover:text-roseDust-500 transition-colors">Layanan &amp; Kurasi</a></li>
+                    <li><a href="#bespoke-note" class="hover:text-roseDust-500 transition-colors">Bespoke Atelier Note</a></li>
+                </ul>
+            </div>
+
+            <!-- Studio & Jam Operasional -->
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="font-serif italic text-xl text-berry-900">Studio &amp; Jam Operasional</h4>
+                <div class="space-y-3 text-sm text-berry-700 font-light">
+                    <p class="leading-relaxed">
+                        Jl. Senopati No. 48, Kebayoran Baru,<br>
+                        Jakarta Selatan 12190
+                    </p>
+                    <p>
+                        Setiap Hari: 08.00 – 20.00 WIB
+                    </p>
+                    <p>
+                        Concierge WhatsApp: <a href="https://wa.me/6282177979443" target="_blank" rel="noopener noreferrer" class="font-medium text-berry-900 hover:text-roseDust-500 transition-colors">0821 7797 9443</a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-berry-700">
+            <p>&copy; 2026 L'Atelier de Fleurs. Seluruh hak cipta dilindungi.</p>
+            <p class="font-serif italic text-base text-berry-900">Dirangkai dengan cinta untuk setiap hati yang mekar.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL BUKET (PILIHAN UKURAN & UCAPAN) ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-berry-900/45 backdrop-blur-sm">
+        <div class="bg-silk-50 rounded-[32px] max-w-3xl w-full overflow-hidden shadow-2xl border border-roseDust-200 grid grid-cols-1 md:grid-cols-12 relative max-h-[92vh] overflow-y-auto">
+            <!-- Tombol Tutup -->
+            <button onclick="closeProductModal()" aria-label="Tutup Detail" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-silk-50/90 hover:bg-berry-900 hover:text-silk-50 text-berry-900 flex items-center justify-center shadow-sm transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Foto Buket -->
+            <div class="md:col-span-6 aspect-[4/5] md:aspect-auto bg-silk-100">
+                <img id="modal-img" src="" alt="Detail Rangkaian Bunga" class="w-full h-full object-cover" />
+            </div>
+
+            <!-- Detail & Opsi Ukuran -->
+            <div class="md:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
+                <div>
+                    <span id="modal-category" class="text-[10px] uppercase tracking-[0.24em] text-sage-500 font-semibold block mb-2">Kategori</span>
+                    <h3 id="modal-title" class="font-serif text-3xl font-medium text-berry-900 leading-tight">Nama Buket</h3>
+                    <p id="modal-price" class="font-serif text-2xl text-roseDust-500 font-medium mt-1.5">Rp 0</p>
+
+                    <p id="modal-desc" class="text-sm text-berry-700 font-light leading-relaxed mt-4">
+                        Deskripsi rangkaian bunga.
+                    </p>
+
+                    <div class="mt-4 pt-4 border-t border-roseDust-200/70">
+                        <p class="text-[11px] uppercase tracking-[0.18em] text-berry-900 font-semibold mb-1.5">Komposisi Botani:</p>
+                        <p id="modal-flowers" class="text-xs text-berry-700 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Pilihan Ukuran Dinamis -->
+                    <div class="mt-5">
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-berry-900 font-semibold mb-2">Pilih Ukuran Rangkaian:</label>
+                        <div class="grid grid-cols-3 gap-2" id="modal-size-options">
+                            <button type="button" onclick="selectModalSize('Petite', 0.85)" data-size="Petite" class="size-option-btn py-2 px-2 rounded-xl border border-roseDust-300/70 text-xs text-berry-700 hover:border-berry-900 transition-all">
+                                <span class="block font-medium">Petite</span>
+                                <span class="text-[10px] opacity-75">12–15 Tangkai</span>
+                            </button>
+                            <button type="button" onclick="selectModalSize('Signature', 1)" data-size="Signature" class="size-option-btn active py-2 px-2 rounded-xl border border-berry-900 bg-berry-900 text-silk-50 text-xs transition-all">
+                                <span class="block font-medium">Signature</span>
+                                <span class="text-[10px] opacity-80">20–24 Tangkai</span>
+                            </button>
+                            <button type="button" onclick="selectModalSize('Grand Luxe', 1.4)" data-size="Grand Luxe" class="size-option-btn py-2 px-2 rounded-xl border border-roseDust-300/70 text-xs text-berry-700 hover:border-berry-900 transition-all">
+                                <span class="block font-medium">Grand Luxe</span>
+                                <span class="text-[10px] opacity-75">32+ Tangkai</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Catatan Kartu Ucapan -->
+                    <div class="mt-5">
+                        <label for="modal-card-note" class="block text-[11px] uppercase tracking-[0.18em] text-berry-900 font-semibold mb-1.5">Kartu Ucapan Pribadi (Opsional)</label>
+                        <input type="text" id="modal-card-note" placeholder="Contoh: Selamat ulang tahun sayang..." class="w-full bg-transparent border-0 border-b border-roseDust-300 focus:border-berry-900 py-2 text-xs text-berry-900 focus:outline-none" />
+                    </div>
+                </div>
+
+                <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                    <button id="modal-add-cart-btn" class="flex-1 py-3.5 px-5 rounded-full bg-berry-900 hover:bg-roseDust-500 text-silk-50 text-[11px] uppercase tracking-[0.18em] font-medium transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Tambah ke Tas</span>
+                    </button>
+                    <button id="modal-wa-btn" class="py-3.5 px-5 rounded-full border border-berry-900 hover:bg-berry-900 text-berry-900 hover:text-silk-50 text-[11px] uppercase tracking-[0.18em] font-medium transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Pesan WA</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DRAWER KERANJANG BELANJA (SLIDE-OVER) ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-berry-900/45 backdrop-blur-sm">
+        <div class="bg-silk-50 w-full max-w-md h-full shadow-2xl border-l border-roseDust-200 flex flex-col justify-between p-6 sm:p-8">
+            <!-- Header Drawer -->
+            <div class="flex items-center justify-between pb-5 border-b border-roseDust-200">
+                <div>
+                    <h3 class="font-serif text-2xl font-medium text-berry-900">Tas Belanja Anda</h3>
+                    <p class="text-xs text-berry-700 mt-0.5">Termasuk kartu ucapan kaligrafi gratis</p>
+                </div>
+                <button onclick="toggleCartDrawer()" aria-label="Tutup Tas Belanja" class="w-9 h-9 rounded-full border border-roseDust-300/70 flex items-center justify-center text-berry-900 hover:bg-silk-100">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Daftar Item Keranjang -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto py-6 space-y-4">
+                <!-- Dirender melalui JS -->
+            </div>
+
+            <!-- Footer Checkout -->
+            <div class="pt-5 border-t border-roseDust-200 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-berry-700">Subtotal Estimasi</span>
+                    <span id="cart-total-price" class="font-serif text-2xl font-semibold text-berry-900">Rp 0</span>
+                </div>
+                <button onclick="checkoutCartWhatsApp()" class="w-full py-4 px-6 rounded-full bg-berry-900 hover:bg-roseDust-500 text-silk-50 text-[11px] uppercase tracking-[0.2em] font-medium transition-all flex items-center justify-center gap-2.5 shadow-petal">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Checkout via WhatsApp (0821 7797 9443)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none">
+        <div class="bg-berry-900 text-silk-50 px-5 py-3.5 rounded-full shadow-editorial border border-roseDust-300/30 flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-roseDust-500 flex items-center justify-center text-silk-50">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            </span>
+            <span id="toast-message" class="text-xs tracking-wide font-medium">Berhasil ditambahkan ke tas</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF LENGKAP ==================== -->
+    <script>
+        // Nomor WhatsApp Resmi Butik
+        const WHATSAPP_NUMBER = "6282177979443";
+        const WHATSAPP_DISPLAY = "0821 7797 9443";
+
+        // Katalog Rangkaian Bunga (6 Koleksi Lengkap dengan URL Gambar Valid)
+        const bouquets = [
+            {
+                id: 1,
+                name: "La Vie en Rose Peony",
+                category: "romantis",
+                categoryLabel: "Romantis",
+                price: 850000,
+                badge: "Signature",
+                image: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=85",
+                flowers: "Pink Sarah Bernhardt Peony, O'Hara Garden Rose, Baby Breath, Silver Dollar Eucalyptus",
+                description: "Perpaduan mewah peony merah muda lembut dan mawar taman harum yang melambangkan cinta mendalam dan ketulusan hati."
+            },
+            {
+                id: 2,
+                name: "Whispering Blush Bridal",
+                category: "pernikahan",
+                categoryLabel: "Pernikahan",
+                price: 1150000,
+                badge: "Bridal",
+                image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85",
+                flowers: "White & Blush Ranunculus, Sweet Pea, Vendela Rose, Ruscus Putih",
+                description: "Dirancang dengan siluet organik yang anggun untuk menemani langkah sakral pengantin di hari penuh kebahagiaan."
+            },
+            {
+                id: 3,
+                name: "Mademoiselle Pastel",
+                category: "wisuda",
+                categoryLabel: "Wisuda & Selebrasi",
+                price: 580000,
+                badge: "Favorit",
+                image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=900&q=85",
+                flowers: "Pink Hydrangea, Mawar Pastel, Lisianthus, Daun Eucalyptus",
+                description: "Rangkaian ceria namun tetap lembut untuk merayakan kelulusan, promosi, atau pencapaian istimewa orang terdekat."
+            },
+            {
+                id: 4,
+                name: "Serenity White & Sage",
+                category: "simpati",
+                categoryLabel: "Simpati & Doa",
+                price: 720000,
+                badge: "Penuh Makna",
+                image: "https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?auto=format&fit=crop&w=900&q=85",
+                flowers: "White Casablanca Lily, Mawar Putih Avalanche, Chamomile, Sage Foliage",
+                description: "Komposisi bunga putih bersih dan dedaunan sage yang menenangkan sebagai ungkapan doa, penghiburan, dan ketulusan."
+            },
+            {
+                id: 5,
+                name: "Velvet Rose & Tulip",
+                category: "romantis",
+                categoryLabel: "Romantis",
+                price: 920000,
+                badge: "Edisi Terbatas",
+                image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=85",
+                flowers: "Dutch Pink Tulip, Spray Rose, Carnation Dusty Pink, Waxflower",
+                description: "Keanggunan tulip Belanda berpadu dengan mawar rambat lembut dalam balutan kertas sutra khas L'Atelier."
+            },
+            {
+                id: 6,
+                name: "Château Garden Blooms",
+                category: "pernikahan",
+                categoryLabel: "Pernikahan",
+                price: 980000,
+                badge: "Kurasi Florist",
+                image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=85",
+                flowers: "David Austin Juliet Rose, Astilbe Pink, Lisianthus Cream, Olive Branch",
+                description: "Terinspirasi dari taman musim semi di pedesaan Prancis, menghadirkan nuansa romantis yang tak lekang oleh waktu."
+            }
+        ];
+
+        // State Aplikasi
+        let cart = [];
+        let activeFilter = 'semua';
+        let activeModalProduct = null;
+        let activeModalSize = { label: 'Signature', multiplier: 1 };
+
+        // Format Mata Uang Rupiah
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        // ==================== GALERI BUKET HORIZONTAL ====================
+        function renderCatalog(filterCategory = 'semua') {
+            const track = document.getElementById('catalog-gallery-track');
+            if (!track) return;
+
+            activeFilter = filterCategory;
+            const filtered = filterCategory === 'semua'
+                ? bouquets
+                : bouquets.filter(item => item.category === filterCategory);
+
+            // Gandakan daftar saat menampilkan semua koleksi agar efek loop horizontal terasa seamless
+            const displayItems = filterCategory === 'semua'
+                ? [...filtered, ...filtered]
+                : filtered;
+
+            track.scrollLeft = 0;
+            track.innerHTML = displayItems.map(item => `
+                <article class="group shrink-0 w-[280px] sm:w-[320px] md:w-[345px] flex flex-col">
+                    <!-- Bingkai Foto Rasio 3:4 Halus Tanpa Kotak Kaku -->
+                    <div class="relative rounded-t-[170px] rounded-b-[20px] overflow-hidden aspect-[3/4] bg-silk-100 border border-roseDust-300/40 shadow-editorial cursor-pointer" onclick="openProductModal(${item.id})">
+                        <img
+                            src="${item.image}"
+                            alt="${item.name}"
+                            draggable="false"
+                            onerror="this.src='https://placehold.co/600x800/FCEEF2/4A2532?text=${encodeURIComponent(item.name)}'"
+                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+                        />
+                        <span class="absolute top-6 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-silk-50/90 backdrop-blur-sm text-[10px] uppercase tracking-[0.22em] text-berry-900 font-medium whitespace-nowrap">
+                            ${item.badge}
+                        </span>
+                        <button onclick="event.stopPropagation(); quickAddToCart(${item.id})" aria-label="Tambah cepat ${item.name} ke tas" class="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-silk-50/95 hover:bg-berry-900 text-berry-900 hover:text-silk-50 flex items-center justify-center shadow-md transition-all duration-300">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Tipografi Editorial di Bawah Foto -->
+                    <div class="pt-5 px-1">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <span class="text-[10px] uppercase tracking-[0.22em] text-sage-500 font-semibold">${item.categoryLabel}</span>
+                            <span class="font-serif text-lg font-medium text-berry-900">${formatRupiah(item.price)}</span>
+                        </div>
+                        <h3 onclick="openProductModal(${item.id})" class="font-serif text-2xl font-medium text-berry-900 mt-1 cursor-pointer group-hover:text-roseDust-500 transition-colors">
+                            ${item.name}
+                        </h3>
+                        <p class="text-xs text-berry-700 font-light mt-1.5 line-clamp-2 leading-relaxed">
+                            ${item.flowers}
+                        </p>
+                        <div class="mt-4 pt-3 border-t border-roseDust-300/45 flex items-center justify-between">
+                            <button onclick="openProductModal(${item.id})" class="text-[11px] uppercase tracking-[0.2em] text-berry-900 hover:text-roseDust-500 font-medium transition-colors inline-flex items-center gap-1.5">
+                                <span>Pilih Ukuran &amp; Detail</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="quickAddToCart(${item.id})" class="font-serif italic text-base text-roseDust-500 hover:text-berry-900 transition-colors">
+                                + Tas
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // Auto-Glide & Drag-to-Scroll Galeri Horizontal
+        let galleryAutoGlideId = null;
+        let isGalleryPaused = false;
+        let isGalleryDragging = false;
+        let galleryDragStartX = 0;
+        let galleryDragStartScroll = 0;
+
+        function scrollGalleryBy(offset) {
+            const track = document.getElementById('catalog-gallery-track');
+            if (!track) return;
+            isGalleryPaused = true;
+            track.scrollBy({ left: offset, behavior: 'smooth' });
+            setTimeout(() => {
+                isGalleryPaused = false;
+            }, 1800);
+        }
+
+        function initHorizontalGallery() {
+            const track = document.getElementById('catalog-gallery-track');
+            if (!track) return;
+
+            track.addEventListener('mouseenter', () => { isGalleryPaused = true; });
+            track.addEventListener('mouseleave', () => {
+                isGalleryPaused = false;
+                isGalleryDragging = false;
+                track.classList.remove('is-dragging');
+            });
+            track.addEventListener('touchstart', () => { isGalleryPaused = true; }, { passive: true });
+            track.addEventListener('touchend', () => {
+                setTimeout(() => { isGalleryPaused = false; }, 1600);
+            }, { passive: true });
+
+            track.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button')) return;
+                isGalleryDragging = true;
+                isGalleryPaused = true;
+                track.classList.add('is-dragging');
+                galleryDragStartX = e.pageX - track.offsetLeft;
+                galleryDragStartScroll = track.scrollLeft;
+            });
+
+            track.addEventListener('mousemove', (e) => {
+                if (!isGalleryDragging) return;
+                e.preventDefault();
+                const x = e.pageX - track.offsetLeft;
+                const walk = (x - galleryDragStartX) * 1.35;
+                track.scrollLeft = galleryDragStartScroll - walk;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isGalleryDragging) return;
+                isGalleryDragging = false;
+                track.classList.remove('is-dragging');
+                setTimeout(() => { isGalleryPaused = false; }, 1200);
+            });
+
+            function stepGalleryGlide() {
+                if (!isGalleryPaused && !isGalleryDragging && track.scrollWidth > track.clientWidth) {
+                    track.scrollLeft += 0.65;
+                    const halfWidth = track.scrollWidth / 2;
+                    if (activeFilter === 'semua' && track.scrollLeft >= halfWidth) {
+                        track.scrollLeft -= halfWidth;
+                    } else if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+                        track.scrollLeft = 0;
+                    }
+                }
+                galleryAutoGlideId = requestAnimationFrame(stepGalleryGlide);
+            }
+
+            if (galleryAutoGlideId) cancelAnimationFrame(galleryAutoGlideId);
+            galleryAutoGlideId = requestAnimationFrame(stepGalleryGlide);
+        }
+
+        function filterCatalog(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove('bg-transparent', 'text-berry-700', 'border', 'border-roseDust-300/60');
+                    btn.classList.add('bg-berry-900', 'text-silk-50');
+                } else {
+                    btn.classList.add('bg-transparent', 'text-berry-700', 'border', 'border-roseDust-300/60');
+                    btn.classList.remove('bg-berry-900', 'text-silk-50');
+                }
+            });
+            renderCatalog(category);
+        }
+
+        // ==================== MODAL DETAIL BUKET & PILIHAN UKURAN ====================
+        function getCalculatedModalPrice() {
+            if (!activeModalProduct) return 0;
+            return Math.round((activeModalProduct.price * activeModalSize.multiplier) / 5000) * 5000;
+        }
+
+        function selectModalSize(sizeLabel, multiplier) {
+            activeModalSize = { label: sizeLabel, multiplier: multiplier };
+            document.querySelectorAll('.size-option-btn').forEach(btn => {
+                if (btn.dataset.size === sizeLabel) {
+                    btn.classList.remove('border-roseDust-300/70', 'text-berry-700');
+                    btn.classList.add('border-berry-900', 'bg-berry-900', 'text-silk-50');
+                } else {
+                    btn.classList.add('border-roseDust-300/70', 'text-berry-700');
+                    btn.classList.remove('border-berry-900', 'bg-berry-900', 'text-silk-50');
+                }
+            });
+            const priceEl = document.getElementById('modal-price');
+            if (priceEl) {
+                priceEl.textContent = formatRupiah(getCalculatedModalPrice());
+            }
+        }
+
+        function openProductModal(id) {
+            const product = bouquets.find(b => b.id === id);
+            if (!product) return;
+
+            activeModalProduct = product;
+            selectModalSize('Signature', 1);
+
+            const imgEl = document.getElementById('modal-img');
+            imgEl.src = product.image;
+            imgEl.onerror = function () {
+                this.src = `https://placehold.co/600x800/FCEEF2/4A2532?text=${encodeURIComponent(product.name)}`;
+            };
+
+            document.getElementById('modal-category').textContent = product.categoryLabel;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatRupiah(product.price);
+            document.getElementById('modal-desc').textContent = product.description;
+            document.getElementById('modal-flowers').textContent = product.flowers;
+            document.getElementById('modal-card-note').value = '';
+
+            document.getElementById('modal-add-cart-btn').onclick = () => {
+                const note = document.getElementById('modal-card-note').value.trim();
+                const finalPrice = getCalculatedModalPrice();
+                addToCart(product.id, note, activeModalSize.label, finalPrice);
+                closeProductModal();
+            };
+
+            document.getElementById('modal-wa-btn').onclick = () => {
+                const note = document.getElementById('modal-card-note').value.trim();
+                const finalPrice = getCalculatedModalPrice();
+                const text = `Halo *L'Atelier de Fleurs*, saya ingin memesan rangkaian:\n• *Buket:* ${product.name}\n• *Ukuran:* ${activeModalSize.label}\n• *Harga:* ${formatRupiah(finalPrice)}${note ? `\n• *Kartu Ucapan:* "${note}"` : ''}`;
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+            };
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== KERANJANG BELANJA (SLIDE-OVER DRAWER) ====================
+        function quickAddToCart(id) {
+            const product = bouquets.find(b => b.id === id);
+            if (!product) return;
+            addToCart(id, '', 'Signature', product.price);
+        }
+
+        function addToCart(id, note = '', size = 'Signature', customPrice = null) {
+            const product = bouquets.find(b => b.id === id);
+            if (!product) return;
+
+            const unitPrice = customPrice !== null ? customPrice : product.price;
+            const existingIndex = cart.findIndex(item => item.id === id && item.note === note && item.size === size);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    image: product.image,
+                    price: unitPrice,
+                    size: size,
+                    note: note,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`"${product.name}" (${size}) ditambahkan ke tas`);
+        }
+
+        function updateQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            if (totalQty > 0) {
+                badge.textContent = totalQty;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            totalEl.textContent = formatRupiah(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-full bg-silk-100 flex items-center justify-center text-roseDust-500 mb-4">
+                            <i data-lucide="flower-2" class="w-7 h-7 stroke-[1.5]"></i>
+                        </div>
+                        <p class="font-serif text-2xl text-berry-900">Tas belanja Anda masih kosong</p>
+                        <p class="text-xs text-berry-700 mt-1.5 max-w-xs leading-relaxed">Pilih rangkaian bunga segar dari galeri kami untuk mulai berbagi keindahan.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-4 pb-4 border-b border-roseDust-200/70">
+                        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/200x250/FCEEF2/4A2532?text=Bouquet'" class="w-20 h-24 rounded-xl object-cover shrink-0 bg-silk-100" />
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="font-serif text-lg font-medium text-berry-900 leading-tight">${item.name}</h4>
+                                    <button onclick="removeCartItem(${idx})" aria-label="Hapus item" class="text-berry-700/60 hover:text-berry-900 transition-colors">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-wider text-sage-500 font-medium mt-0.5">Ukuran: ${item.size}</p>
+                                <p class="text-xs text-roseDust-500 font-medium mt-0.5">${formatRupiah(item.price)}</p>
+                                ${item.note ? `<p class="text-[11px] italic text-berry-700 mt-1">"${item.note}"</p>` : ''}
+                            </div>
+                            <div class="flex items-center gap-3 mt-2.5">
+                                <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded-full border border-roseDust-300/80 hover:bg-silk-100 text-berry-900 flex items-center justify-center text-xs">-</button>
+                                <span class="text-xs font-medium text-berry-900">${item.qty}</span>
+                                <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded-full border border-roseDust-300/80 hover:bg-silk-100 text-berry-900 flex items-center justify-center text-xs">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function checkoutCartWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Silakan pilih rangkaian buket terlebih dahulu");
+                return;
+            }
+
+            let message = "Halo *L'Atelier de Fleurs*, saya ingin memesan rangkaian bunga berikut:\n\n";
+            cart.forEach((item, index) => {
+                message += `${index + 1}. *${item.name}* [${item.size}] (${item.qty}x) — ${formatRupiah(item.price * item.qty)}\n`;
+                if (item.note) {
+                    message += `   _Kartu Ucapan: "${item.note}"_\n`;
+                }
+            });
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            message += `\n*Estimasi Subtotal:* ${formatRupiah(total)}\nMohon informasi ketersediaan dan jadwal pengirimannya. Terima kasih!`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==================== FORM BESPOKE ATELIER NOTE ====================
+        function submitBespokeNote(event) {
+            event.preventDefault();
+            const name = document.getElementById('note-name').value.trim();
+            const occasion = document.getElementById('note-occasion').value;
+            const palette = document.getElementById('note-palette').value;
+            const budget = document.getElementById('note-budget').value;
+            const date = document.getElementById('note-date').value;
+            const notes = document.getElementById('note-message').value.trim();
+
+            const message =
+                `Halo *L'Atelier de Fleurs*, berikut catatan pesanan kustom saya:\n\n` +
+                `• *Nama Pengirim:* ${name}\n` +
+                `• *Acara / Momen:* ${occasion}\n` +
+                `• *Nuansa Warna:* ${palette}\n` +
+                `• *Estimasi Anggaran:* ${budget}\n` +
+                `• *Tanggal Pengiriman:* ${date}\n` +
+                `• *Catatan & Kartu Ucapan:* ${notes || '-'}\n\n` +
+                `Terima kasih, saya menantikan rekomendasi dari florist L'Atelier de Fleurs.`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==================== TESTIMONI EDITORIAL CROSSFADE ====================
+        let currentQuoteIndex = 0;
+        const totalQuotes = 3;
+        let quoteAutoplayTimer = null;
+
+        function showTestimonial(index) {
+            const items = document.querySelectorAll('.testimonial-item');
+            const dots = document.querySelectorAll('.quote-dot');
+            if (!items.length) return;
+
+            currentQuoteIndex = (index + totalQuotes) % totalQuotes;
+
+            items.forEach((item, idx) => {
+                if (idx === currentQuoteIndex) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                if (idx === currentQuoteIndex) {
+                    dot.classList.remove('w-4', 'bg-roseDust-300');
+                    dot.classList.add('w-8', 'bg-berry-900');
+                } else {
+                    dot.classList.add('w-4', 'bg-roseDust-300');
+                    dot.classList.remove('w-8', 'bg-berry-900');
+                }
+            });
+        }
+
+        function nextTestimonial() {
+            showTestimonial(currentQuoteIndex + 1);
+            resetQuoteAutoplay();
+        }
+
+        function prevTestimonial() {
+            showTestimonial(currentQuoteIndex - 1);
+            resetQuoteAutoplay();
+        }
+
+        function resetQuoteAutoplay() {
+            clearInterval(quoteAutoplayTimer);
+            quoteAutoplayTimer = setInterval(() => {
+                showTestimonial(currentQuoteIndex + 1);
+            }, 6000);
+        }
+
+        // ==================== HERO SLIDER 100VH ====================
+        let currentHeroIndex = 0;
+        const totalHeroSlides = 3;
+        let heroAutoplayInterval = null;
+        let isHeroHovered = false;
+
+        function goToHeroSlide(index) {
+            const slides = document.querySelectorAll('.hero-slide');
+            if (!slides.length) return;
+
+            currentHeroIndex = (index + totalHeroSlides) % totalHeroSlides;
+            slides.forEach((slide, idx) => {
+                if (idx === currentHeroIndex) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+        }
+
+        function nextHeroSlide() {
+            goToHeroSlide(currentHeroIndex + 1);
+        }
+
+        function prevHeroSlide() {
+            goToHeroSlide(currentHeroIndex - 1);
+        }
+
+        function startHeroAutoplay() {
+            clearInterval(heroAutoplayInterval);
+            heroAutoplayInterval = setInterval(() => {
+                if (!isHeroHovered) {
+                    nextHeroSlide();
+                }
+            }, 6500);
+        }
+
+        function initHeroInteractions() {
+            const heroSection = document.getElementById('hero-showcase');
+            if (!heroSection) return;
+
+            heroSection.addEventListener('mouseenter', () => { isHeroHovered = true; });
+            heroSection.addEventListener('mouseleave', () => { isHeroHovered = false; });
+
+            let touchStartX = 0;
+            heroSection.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                isHeroHovered = true;
+            }, { passive: true });
+
+            heroSection.addEventListener('touchend', (e) => {
+                const touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 45) {
+                    if (diff > 0) nextHeroSlide();
+                    else prevHeroSlide();
+                }
+                setTimeout(() => { isHeroHovered = false; }, 1500);
+            }, { passive: true });
+        }
+
+        // ==================== TOAST & MOBILE MENU ====================
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        // ==================== SCROLL EFFECTS, PARALLAX & INTERSECTION OBSERVER ====================
+        function initEditorialScrollEffects() {
+            const navbar = document.getElementById('navbar');
+            const parallaxPhoto = document.getElementById('atelier-parallax-photo');
+
+            window.addEventListener('scroll', () => {
+                if (navbar) {
+                    if (window.scrollY > 40) {
+                        navbar.classList.add('bg-silk-50/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+                        navbar.classList.remove('py-6');
+                    } else {
+                        navbar.classList.remove('bg-silk-50/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+                        navbar.classList.add('py-6');
+                    }
+                }
+
+                // Efek parallax lembut pada foto sekunder Tentang Atelier
+                if (parallaxPhoto) {
+                    const rect = parallaxPhoto.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        const offset = (rect.top - window.innerHeight / 2) * -0.06;
+                        parallaxPhoto.style.transform = `translateY(${offset.toFixed(1)}px)`;
+                    }
+                }
+            }, { passive: true });
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                document.querySelectorAll('.reveal-editorial').forEach(el => observer.observe(el));
+            } else {
+                document.querySelectorAll('.reveal-editorial').forEach(el => el.classList.add('is-visible'));
+            }
+        }
+
+        // ==================== INISIALISASI SAAT HALAMAN SIAP ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCatalog('semua');
+            initHorizontalGallery();
+            updateCartUI();
+            initHeroInteractions();
+            startHeroAutoplay();
+            resetQuoteAutoplay();
+            initEditorialScrollEffects();
+
+            // Tutup modal atau drawer saat menekan tombol Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeProductModal();
+                    const drawer = document.getElementById('cart-drawer');
+                    if (drawer && !drawer.classList.contains('hidden')) {
+                        toggleCartDrawer();
+                    }
+                }
+            });
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
